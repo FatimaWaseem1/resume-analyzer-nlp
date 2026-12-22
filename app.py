@@ -5,9 +5,6 @@ from wordcloud import WordCloud
 
 from utils.extract_text import extract_text_from_pdf
 from utils.analyzer import analyze_resume
-import utils.analyzer as analyzer_module
-st.write("Analyzer file location:", analyzer_module.__file__)
-
 
 st.set_page_config(page_title="AI Resume Analyzer", page_icon="📄", layout="wide")
 st.title("📄 AI Resume Analyzer")

@@ -4,7 +4,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from sentence_transformers import SentenceTransformer, util
 from data.skills_list import SKILLS_LIST
 
-semantic_model = SentenceTransformer('all-MiniLM-L6-v2')
+semantic_model = SentenceTransformer('all-MiniLM-L6-v2', device='cpu')
 
 REQUIRED_SECTIONS = ["experience", "education", "skills"]
 RECOMMENDED_SECTIONS = ["summary", "projects", "certifications"]
