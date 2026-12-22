@@ -1,5 +1,7 @@
 # AI Resume Analyzer
 
+**[Try the live demo](https://fatima-resume-analyzer.streamlit.app)** It may take a minute to wake up.
+
 An AI-powered resume analysis tool that compares a resume against a job description, scores the match using both classical NLP and deep learning techniques, and gives professional, ATS-style feedback — running locally with no API key (the model downloads once on first run).
 
 Built as part of the Axorvian Internship Program (Task 3).
