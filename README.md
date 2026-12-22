@@ -1,12 +1,12 @@
-#  AI Resume Analyzer
+# AI Resume Analyzer
 
-An AI-powered resume analysis tool that compares a resume against a job description, scores the match using both classical NLP and deep learning techniques, and gives professional, ATS-style feedback — all running **completely offline**, with no paid API required.
+An AI-powered resume analysis tool that compares a resume against a job description, scores the match using both classical NLP and deep learning techniques, and gives professional, ATS-style feedback — running locally with no API key (the model downloads once on first run).
 
 Built as part of the Axorvian Internship Program (Task 3).
 
 ---
 
-##  What It Does
+## What It Does
 
 Upload a resume (PDF) and paste in a job description, and the app will:
 
@@ -16,7 +16,7 @@ Upload a resume (PDF) and paste in a job description, and the app will:
 - Calculate a match score using **two different NLP techniques**:
   - **TF-IDF + Cosine Similarity** (keyword-based)
   - **Sentence Transformers** (meaning-based / semantic similarity)
-- Score the resume on three pillars, similar to real Applicant Tracking Systems (ATS):
+- Score the resume on three pillars:
   - **Content Quality** — strong action verbs, quantified achievements
   - **Formatting** — required sections present, contact info complete
   - **Keyword Match** — relevance to the specific job description
@@ -29,14 +29,17 @@ Upload a resume (PDF) and paste in a job description, and the app will:
 
 ---
 
-##  Demo
+## Demo
 
-Run locally with Streamlit — see [Installation](#-installation--setup) below.
-![img.png](img.png)
-![img_1.png](img_1.png)
+Run locally with Streamlit — see [Installation](#installation--setup) below.
+
+![Match score](docs/match_score.png)
+
+![Word cloud and suggestions](docs/suggestions.png)
+
 ---
 
-##  Tech Stack
+## Tech Stack
 
 | Category | Tools Used |
 |---|---|
@@ -52,10 +55,10 @@ No OpenAI, no Gemini, no external API keys required — the entire analysis engi
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
-resume-analyzer/
+resume-analyzer-nlp/
 │
 ├── app.py                     # Main Streamlit application (UI)
 ├── requirements.txt           # Python dependencies
@@ -75,12 +78,12 @@ resume-analyzer/
 
 ---
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
-cd resume-analyzer
+git clone https://github.com/FatimaWaseem1/resume-analyzer-nlp.git
+cd resume-analyzer-nlp
 ```
 
 ### 2. Create a virtual environment
@@ -97,11 +100,6 @@ Activate it:
 pip install -r requirements.txt
 ```
 
-If you don't have a `requirements.txt` yet, install directly:
-```bash
-pip install streamlit pdfplumber scikit-learn pandas sentence-transformers plotly matplotlib wordcloud
-```
-
 ### 4. Run the app
 ```bash
 streamlit run app.py
@@ -113,7 +111,7 @@ The app will open automatically at `http://localhost:8501`.
 
 ---
 
-## 🧠 AI / NLP Techniques Used
+## AI / NLP Techniques Used
 
 | Technique | Purpose |
 |---|---|
@@ -127,7 +125,7 @@ The app will open automatically at `http://localhost:8501`.
 
 ---
 
-## 📊 How the Match Score Works
+## How the Match Score Works
 
 ```
 Final Match Score = (TF-IDF Score × 0.3) + (Semantic Score × 0.7)
@@ -137,11 +135,11 @@ Overall Professional Score = (Content Score × 0.35)
                             + (Keyword Score × 0.4)
 ```
 
-This blended, multi-pillar approach mirrors how real commercial ATS platforms evaluate resumes — not just on keyword overlap, but on writing quality and structural completeness too.
+The weights are my own choices, not taken from a commercial ATS.
 
 ---
 
-## 🚧 Challenges Faced & Solutions
+## Challenges Faced & Solutions
 
 - **`streamlit run` vs. the IDE's Run button** — Streamlit apps must be launched via `streamlit run app.py` in a terminal, not run as a plain Python script, since Streamlit needs its own server process to manage the UI.
 - **Deprecated Gemini library / API key format changes** — the original plan used the OpenAI and Gemini APIs, but ran into a deprecated `google-generativeai` package and shifting key formats. The project was pivoted to a fully offline NLP pipeline (TF-IDF + Sentence Transformers) for full reliability with zero external dependencies.
@@ -151,13 +149,13 @@ This blended, multi-pillar approach mirrors how real commercial ATS platforms ev
 
 ---
 
-## 🎓 Project Motive
+## Project Motive
 
-Automated resume screening (ATS) tools are widely used by employers, but individual job seekers — especially students — rarely have access to the same kind of feedback before they apply. This project exists to close that gap: giving anyone a free, private, locally-run tool that evaluates their resume the way a real screening system would, with no account, no API key, and no cost.
+Automated resume screening (ATS) tools are widely used by employers, but individual job seekers — especially students — rarely have access to the same kind of feedback before they apply. This project exists to close that gap: giving anyone a free, private, locally-run tool that gives feedback on their resume, with no account, no API key, and no cost.
 
 ---
 
-## 📌 Future Improvements
+## Future Improvements
 
 - Batch analysis of multiple resumes against one job description
 - Downloadable PDF report of results
@@ -166,10 +164,10 @@ Automated resume screening (ATS) tools are widely used by employers, but individ
 
 ---
 
-## 👤 Author
+## Author
 
 Built by Fatima as part of the Axorvian Internship Program — Task 3: AI Resume Analyzer.
 
-## 📄 License
+## License
 
 This project is for educational purposes as part of an internship submission.
